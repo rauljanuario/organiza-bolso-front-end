@@ -1,0 +1,98 @@
+.sidebar-label {
+  margin:60px 13px 15px;
+  color:#7190aa
+}
+
+.category-label {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+
+.form-panel {
+  margin-bottom:18px
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:15px;
+  margin-bottom:18px
+}
+
+label {
+  display:grid;
+  gap:6px;
+  color:var(--navy-2);
+  font-size:11px;
+  font-weight:700
+}
+
+input,select {
+  width:100%;
+  border:1px solid #dce5ed;
+  border-radius:6px;
+  padding:10px 11px;
+  color:var(--ink);
+  background:#fff;
+  outline:0
+}
+
+input:focus,select:focus {
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(43,182,168,.1)
+}
+
+.close-button {
+  font-size:24px;
+  color:var(--muted);
+  line-height:1
+}
+
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:13px
+}
+
+.category-card {
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:16px;
+  display:flex;
+  align-items:center;
+  gap:11px
+}
+
+.category-card .transaction-dot {
+  flex-shrink:0
+}
+
+.category-card strong {
+  font-size:12px;
+  display:block
+}
+
+.category-card small {
+  font-size:10px;
+  color:var(--muted)
+}
+
+.category-card .delete-button {
+  margin-left:auto
+}
+
+.upload-zone label {
+  cursor:default;
+  justify-items:center
+}
+
+.upload-zone label span {
+  font-weight:500;
+  color:var(--muted)
+}
+
+
+.auth-card label {
+  margin-bottom:14px
+}

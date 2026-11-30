@@ -1,0 +1,87 @@
+@media(max-width:900px) {
+  .sidebar {
+    width:210px
+  }
+  .content {
+    padding:30px 4%
+  }
+  .dashboard-grid {
+    grid-template-columns:1fr
+  }
+  .form-grid {
+    grid-template-columns:1fr 1fr
+  }
+}
+
+@media(max-width:680px) {
+  .sidebar {
+    position:fixed;
+    z-index:12;
+    left:-250px;
+    top:0;
+    bottom:0;
+    transition:.25s
+  }
+  .sidebar.open {
+    left:0
+  }
+  .content {
+    padding:25px 18px
+  }
+  .mobile-menu {
+    display:block;
+    font-size:22px;
+    margin-right:13px
+  }
+  .topbar {
+    justify-content:flex-start;
+    align-items:flex-start;
+    margin-bottom:33px
+  }
+  .topbar h1 {
+    font-size:21px
+  }
+  .topbar-actions {
+    margin-left:auto
+  }
+  .topbar-actions .primary-button {
+    display:none
+  }
+  .metric-grid {
+    grid-template-columns:1fr
+  }
+  .metric-card {
+    min-height:112px
+  }
+  .period-row {
+    align-items:flex-start;
+    gap:15px;
+    flex-direction:column
+  }
+  .period-picker {
+    align-self:stretch
+  }
+  .period-picker input {
+    flex:1
+  }
+  .page-heading {
+    align-items:flex-start;
+    gap:15px
+  }
+  .page-heading .primary-button {
+    padding:9px 11px;
+    font-size:11px
+  }
+  .form-grid {
+    grid-template-columns:1fr
+  }
+  .panel {
+    padding:17px
+  }
+  .category-row {
+    grid-template-columns:85px 1fr 60px
+  }
+  .auth-card {
+    padding:27px 22px
+  }
+}

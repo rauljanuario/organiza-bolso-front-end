@@ -1,0 +1,98 @@
+.upload-zone {
+  border:2px dashed #c9dce1;
+  text-align:center;
+  padding:35px 20px;
+  margin-bottom:18px;
+  display:grid;
+  justify-items:center;
+  gap:12px
+}
+
+.upload-zone input {
+  display:none
+}
+
+.upload-icon {
+  display:grid!important;
+  place-items:center;
+  width:42px;
+  height:42px;
+  background:#e6f7f5;
+  border-radius:50%;
+  font-size:23px!important;
+  color:var(--teal-dark)!important;
+  font-weight:700!important
+}
+
+.mobile-menu {
+  display:none
+}
+
+.toast {
+  position:fixed;
+  right:26px;
+  top:24px;
+  background:var(--navy);
+  color:#fff;
+  padding:12px 17px;
+  border-radius:7px;
+  box-shadow:var(--shadow);
+  font-size:12px;
+  z-index:10;
+  transform:translateY(-20px);
+  opacity:0;
+  pointer-events:none;
+  transition:.25s
+}
+
+.toast.show {
+  transform:translateY(0);
+  opacity:1
+}
+
+.toast.error {
+  background:#b54745
+}
+
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:rgba(16,42,67,.72);
+  display:grid;
+  place-items:center;
+  padding:20px;
+  z-index:20
+}
+
+.auth-card {
+  width:min(430px,100%);
+  background:#fff;
+  border-radius:14px;
+  padding:35px;
+  box-shadow:0 24px 70px rgba(0,0,0,.2)
+}
+
+.auth-card h1 {
+  font-size:26px;
+  letter-spacing:-.8px;
+  margin:2px 0 5px
+}
+
+.auth-card .muted {
+  margin:0 0 24px
+}
+
+.full-width {
+  width:100%;
+  margin-top:5px
+}
+
+.link-button {
+  display:block;
+  margin:19px auto 0
+}
+
+.muted {
+  color:var(--muted);
+  font-size:12px
+}

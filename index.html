@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>Organiza Bolso | Finanças pessoais</title>
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/forms.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Organiza Bolso">
+        <span class="brand-mark">OB</span>
+        <span>organiza<span>bolso</span></span>
+      </a>
+      <p class="eyebrow sidebar-label">VISÃO GERAL</p>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="dashboard"><span>◈</span> Dashboard</button>
+        <button class="nav-item" data-view="transactions"><span>↕</span> Transações</button>
+        <button class="nav-item" data-view="categories"><span>◉</span> Categorias</button>
+        <button class="nav-item" data-view="imports"><span>↑</span> Importações</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="user-menu" id="logout-button">
+          <span class="avatar" id="user-avatar">R</span>
+          <span class="user-meta"><strong id="user-name">Minha conta</strong><small id="user-email">Não conectado</small></span>
+          <span class="logout-icon">↪</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+        <div>
+          <p class="eyebrow">SEU ESPAÇO FINANCEIRO</p>
+          <h1 id="page-title"><span id="greeting-text">Bom dia</span> <span class="wave">✦</span></h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="refresh-button" title="Atualizar dados">↻</button>
+          <button class="primary-button compact" data-view="transactions"><span>+</span> Nova transação</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast" role="status"></div>
+      <section id="dashboard-view" class="view">
+        <div class="period-row">
+          <div>
+            <p class="eyebrow">RESUMO DO PERÍODO</p>
+            <h2>Seu mês em números</h2>
+          </div>
+          <label class="period-picker">
+            <span>Período</span>
+            <input id="period-input" type="month">
+          </label>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card balance-card">
+            <div class="metric-heading"><span>Saldo atual</span><span class="metric-icon">◒</span></div>
+            <strong id="balance-value">R$ 0,00</strong>
+            <small id="balance-caption">Atualizado agora</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>Entradas</span><span class="metric-icon income">↗</span></div>
+            <strong id="income-value">R$ 0,00</strong>
+            <small class="positive">Receitas do período</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>Saídas</span><span class="metric-icon expense">↘</span></div>
+            <strong id="expense-value">R$ 0,00</strong>
+            <small class="negative">Despesas do período</small>
+          </article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel chart-panel">
+            <div class="panel-header"><div><p class="eyebrow">DISTRIBUIÇÃO</p><h3>Para onde vai seu dinheiro?</h3></div><span class="panel-note">Despesas</span></div>
+            <div id="category-chart" class="category-chart"><div class="empty-state">Carregando categorias...</div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header"><div><p class="eyebrow">ATIVIDADE RECENTE</p><h3>Últimas transações</h3></div><button class="text-button" data-view="transactions">Ver todas →</button></div>
+            <div id="recent-transactions" class="transaction-list"><div class="empty-state">Carregando transações...</div></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="transactions-view" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">MOVIMENTAÇÕES</p><h2>Transações</h2></div><button class="primary-button" id="show-transaction-form">+ Nova transação</button></div>
+        <form id="transaction-form" class="panel form-panel hidden">
+          <div class="panel-header"><h3>Adicionar transação</h3><button type="button" class="close-button" id="close-transaction-form">×</button></div>
+          <div class="form-grid">
+            <label>Descrição<input name="description" required placeholder="Ex.: Supermercado"></label>
+            <label>Valor<input name="amount" type="number" step="0.01" min="0.01" required placeholder="0,00"></label>
+            <label>Data<input name="transactionDate" type="date" required></label>
+            <label>Categoria<select name="categoryId" id="transaction-category"><option value="">Sem categoria</option></select></label>
+          </div>
+          <button class="primary-button" type="submit">Salvar transação</button>
+        </form>
+        <section class="panel"><div class="panel-header"><h3>Transações do período</h3><span class="panel-note" id="transaction-count">0 itens</span></div><div id="all-transactions" class="table-wrap"></div></section>
+      </section>
+
+      <section id="categories-view" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">ORGANIZAÇÃO</p><h2>Categorias</h2></div><button class="primary-button" id="show-category-form">+ Nova categoria</button></div>
+        <form id="category-form" class="panel form-panel hidden">
+          <div class="panel-header"><h3>Adicionar categoria</h3><button type="button" class="close-button" id="close-category-form">×</button></div>
+          <div class="form-grid"><label>Nome<input name="name" required placeholder="Ex.: Alimentação"></label><label>Tipo<select name="type"><option value="EXPENSE">Despesa</option><option value="INCOME">Entrada</option></select></label></div>
+          <button class="primary-button" type="submit">Salvar categoria</button>
+        </form>
+        <section class="panel"><div class="panel-header"><h3>Suas categorias</h3></div><div id="categories-list" class="category-grid"></div></section>
+      </section>
+
+      <section id="imports-view" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">AUTOMAÇÃO</p><h2>Importações</h2></div></div>
+        <form id="import-form" class="upload-zone panel"><input id="import-file" type="file" accept=".csv,.ofx"><label><span class="upload-icon">↑</span><strong>Selecione seu extrato</strong><span>Escolha um arquivo CSV ou OFX para importar</span></label><button class="primary-button" id="select-import-file" type="button">Importar arquivo</button></form>
+        <section class="panel"><div class="panel-header"><h3>Histórico de importações</h3></div><div id="imports-list" class="table-wrap"></div></section>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">OB</span><h2>organiza<span>bolso</span></h2></div>
+      <p class="eyebrow">CONTROLE FINANCEIRO SIMPLES</p><h1 id="auth-title">Bem-vindo de volta</h1><p class="muted" id="auth-subtitle">Entre para acompanhar sua vida financeira.</p>
+      <form id="auth-form"><div id="register-name-field" class="hidden"><label>Nome<input name="name" placeholder="Como podemos te chamar?"></label></div><label>E-mail<input name="email" type="email" required placeholder="voce@email.com"></label><label>Senha<input name="password" type="password" required minlength="6" placeholder="••••••••"></label><button class="primary-button full-width" type="submit" id="auth-submit">Entrar na conta</button></form>
+      <button class="link-button" id="toggle-auth">Ainda não tenho uma conta</button>
+      <button class="link-button hidden" id="logout-account" type="button">Sair da conta</button>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
