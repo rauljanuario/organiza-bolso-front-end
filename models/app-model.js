@@ -1,8 +1,12 @@
+const API_URL = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  ? 'http://localhost:8080'
+  : 'https://organiza-bolso.onrender.com';
+
 export class AppModel {
   constructor() {
     this.onUnauthorized = null;
     this.state = {
-      apiUrl: localStorage.getItem('organizaBolsoApiUrl') || 'http://localhost:8080',
+      apiUrl: API_URL,
       token: localStorage.getItem('organizaBolsoToken'),
       user: null,
       categories: [],
